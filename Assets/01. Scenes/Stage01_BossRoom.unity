@@ -5252,7 +5252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f07ab4000a564aeaa08b8a471e2024c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arcanist.SceneBGMPlayer
-  bgmClip: {fileID: 8300000, guid: 6fa1e9e49ddda4bc3959eabeeb4ee387, type: 3}
+  bgmClip: {fileID: 0}
   stopCurrentBGM: 0
   playDelay: 1
 --- !u!4 &2067892924
