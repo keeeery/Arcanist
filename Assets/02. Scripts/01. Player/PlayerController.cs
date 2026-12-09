@@ -82,12 +82,13 @@ namespace Arcanist
         private PlayerAnimStateBase defaultState;
         private PlayerAnimStateBase currentState;
         private PlayerLocomotionRuntime locomotion;
+        private CharacterController2D controller2D;
 
 
         private void Awake()
         {
             Animator = GetComponentInChildren<Animator>();
-            CharacterController2D controller2D = GetComponent<CharacterController2D>();
+            controller2D = GetComponent<CharacterController2D>();
             Player player = GetComponent<Player>();
 
             PlayerLocomotionSettings locomotionSettings = new(
@@ -305,7 +306,7 @@ namespace Arcanist
         public void Respawn(Vector3 position, int hp)
         {
             Checkpoint.BlockSaveForSeconds(1.0f);
-            transform.position = position;
+            controller2D.Teleport(position);
 
             isDead = false;
             isHurt = false;

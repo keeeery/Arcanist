@@ -239,7 +239,12 @@ namespace Arcanist
                 return;
             }
 
-            player.position = spawnPoint.position;
+            // transform만 옮기면 Kinematic Rigidbody가 다음 물리 프레임에 이전 위치로 되돌아갈 수 있으므로
+            // CharacterController2D가 있으면 Rigidbody 위치까지 함께 옮깁니다.
+            if (player.TryGetComponent(out Utilities.CharacterController2D controller2D))
+                controller2D.Teleport(spawnPoint.position);
+            else
+                player.position = spawnPoint.position;
         }
 
         private Transform FindChildByName(Transform root, string childName)
