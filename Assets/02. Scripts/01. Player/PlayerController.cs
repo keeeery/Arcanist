@@ -268,7 +268,7 @@ namespace Arcanist
         {
             if (isDead) return;
 
-            screenEffectController.PlayDamageGlow();
+            screenEffectController?.PlayDamageGlow();
 
             if (isCastingSkill)
                 return;
@@ -296,11 +296,11 @@ namespace Arcanist
             IsParrying = false;
             CloseParryWindow();
             StopMovement();
-            screenEffectController.PlayDamageGlow();
+            screenEffectController?.PlayDamageGlow();
             Animator.SetBool(IS_HURT, false);
             Animator.SetTrigger(DEATH);
 
-            overlayController.StartDeathOverlay();
+            overlayController?.StartDeathOverlay();
         }
 
         public void Respawn(Vector3 position, int hp)
