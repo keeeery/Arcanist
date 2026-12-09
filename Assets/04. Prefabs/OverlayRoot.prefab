@@ -4031,6 +4031,7 @@ GameObject:
   - component: {fileID: 1340501136061365907}
   - component: {fileID: 8286150284340023245}
   - component: {fileID: 6672111207622730157}
+  - component: {fileID: 5734910498994219170}
   m_Layer: 5
   m_Name: DeckPanel
   m_TagString: Untagged
@@ -4099,6 +4100,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5734910498994219170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4536245977135841229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0959ac90ae6094de39b6b4f85c354f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arcanist.DeckDropArea
+  inventoryWindow: {fileID: 8712767347298767842}
+  dropAreaType: 1
 --- !u!1 &4577502978957780958
 GameObject:
   m_ObjectHideFlags: 0
@@ -4275,6 +4290,7 @@ GameObject:
   - component: {fileID: 271032242420261637}
   - component: {fileID: 8644288405739600900}
   - component: {fileID: 7226022980190589211}
+  - component: {fileID: 6154504799607043564}
   m_Layer: 5
   m_Name: AllCardPanel
   m_TagString: Untagged
@@ -4342,6 +4358,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6154504799607043564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4663615771256569700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0959ac90ae6094de39b6b4f85c354f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Arcanist.DeckDropArea
+  inventoryWindow: {fileID: 8712767347298767842}
+  dropAreaType: 0
 --- !u!1 &4675695258421963614
 GameObject:
   m_ObjectHideFlags: 0
@@ -6097,11 +6127,11 @@ MonoBehaviour:
   ownedCardCount: 0
   deckCardCount: 0
   maxDeckCardCount: 0
+  allCardSlotList: {fileID: 0}
+  deckSlotList: {fileID: 0}
   cardSlotPrefab: {fileID: 1438146419294665382, guid: f280dd5becbbe41938e2634768b6fbb9, type: 3}
   allCardContent: {fileID: 225571155713875740}
   deckContent: {fileID: 2030674164583595902}
-  collectionDropArea: {fileID: 271032242420261637}
-  deckDropArea: {fileID: 1340501136061365907}
   deckEditActionText: {fileID: 415442606325583588}
   actionActiveColor: {r: 1, g: 1, b: 1, a: 1}
   actionInactiveColor: {r: 1, g: 1, b: 1, a: 0.35}
@@ -6110,6 +6140,7 @@ MonoBehaviour:
   allCardCountText: {fileID: 4861901147072859959}
   deckCardCountText: {fileID: 284864155318549874}
   deckManaCostText: {fileID: 5003451738985729653}
+  guideMessage: {fileID: 0}
   guideMessageText: {fileID: 8164269313355040364}
   guideMessageDuration: 2
   guideMessageFadeOutDuration: 0.3
