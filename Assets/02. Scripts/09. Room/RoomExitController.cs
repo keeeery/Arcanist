@@ -152,6 +152,12 @@ namespace Arcanist
         private void StartHidePromptDelay()
         {
             CancelHidePromptDelay();
+
+            // 방이 파괴되며 출구가 비활성화될 때도 트리거 이탈 콜백이 호출됩니다(Callbacks On Disable).
+            // 비활성 오브젝트는 코루틴을 시작할 수 없고, 프롬프트는 OnDisable에서 이미 숨기므로 건너뜁니다.
+            if (!isActiveAndEnabled)
+                return;
+
             hidePromptRoutine = StartCoroutine(HidePromptDelayRoutine());
         }
 
