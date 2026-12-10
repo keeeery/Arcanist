@@ -6,9 +6,6 @@ namespace Arcanist
 {
     public class OptionWindowController : MonoBehaviour
     {
-        private const string FULLSCREEN_KEY = "Option.Fullscreen";
-        private const string RESOLUTION_INDEX_KEY = "Option.ResolutionIndex";
-
         [Header("Panels")]
         [SerializeField] private GameObject screenPanel;
         [SerializeField] private GameObject soundPanel;
@@ -37,7 +34,7 @@ namespace Arcanist
 
         private void OnEnable()
         {
-            LoadSettings();
+            SyncWithCurrentScreen();
             ShowScreenPanel();
             RefreshUI();
         }
@@ -90,9 +87,6 @@ namespace Arcanist
             isFullscreen = !isFullscreen;
             ApplyResolution();
 
-            PlayerPrefs.SetInt(FULLSCREEN_KEY, isFullscreen ? 1 : 0);
-            PlayerPrefs.Save();
-
             UpdateFullscreenText();
             UpdateResolutionText();
         }
@@ -104,7 +98,6 @@ namespace Arcanist
 
             resolutionIndex = (resolutionIndex + 1) % resolutions.Length;
             ApplyResolution();
-            SaveResolution();
             UpdateResolutionText();
         }
 
@@ -119,7 +112,6 @@ namespace Arcanist
                 resolutionIndex = resolutions.Length - 1;
 
             ApplyResolution();
-            SaveResolution();
             UpdateResolutionText();
         }
 
@@ -128,19 +120,15 @@ namespace Arcanist
             AudioManager.Instance.SetMasterVolume(value);
         }
 
-        private void LoadSettings()
+        /// <summary>
+        /// 저장값 대신 현재 실제 화면 상태를 읽습니다.
+        /// Alt+Enter·창 크기 조절처럼 옵션 창 밖에서 바뀐 상태도 반영하기 위해서이며,
+        /// 화면 모드와 해상도는 Unity가 다음 실행 때까지 자체적으로 저장합니다.
+        /// </summary>
+        private void SyncWithCurrentScreen()
         {
-            isFullscreen = PlayerPrefs.HasKey(FULLSCREEN_KEY)
-                ? PlayerPrefs.GetInt(FULLSCREEN_KEY) == 1
-                : Screen.fullScreen;
-
-            int defaultResolutionIndex = GetDefaultResolutionIndex();
-            int savedResolutionIndex = PlayerPrefs.HasKey(RESOLUTION_INDEX_KEY)
-                ? PlayerPrefs.GetInt(RESOLUTION_INDEX_KEY)
-                : defaultResolutionIndex;
-
-            int maxIndex = resolutions is { Length: > 0 } ? resolutions.Length - 1 : 0;
-            resolutionIndex = Mathf.Clamp(savedResolutionIndex, 0, maxIndex);
+            isFullscreen = Screen.fullScreenMode != FullScreenMode.Windowed;
+            resolutionIndex = GetClosestResolutionIndex(Screen.width, Screen.height);
         }
 
 
@@ -171,7 +159,7 @@ namespace Arcanist
         private void RefreshUI()
         {
             UpdateFullscreenText();
-            UpdateResolutionText();
+            UpdateCurrentScreenResolutionText();
 
             if (masterVolumeSlider != null)
                 masterVolumeSlider.SetValueWithoutNotify(AudioManager.Instance.MasterVolume);
@@ -207,24 +195,42 @@ namespace Arcanist
             resolutionStateText.text = $"{resolution.x} x {resolution.y}";
         }
 
-        private void SaveResolution()
+        // 창을 열 때는 목록에 없는 크기(창을 직접 늘린 경우 등)도 있는 그대로 보여줍니다.
+        // 해상도를 바꾼 직후에는 Screen.width가 다음 프레임에 갱신되므로 이 함수 대신 UpdateResolutionText를 씁니다.
+        private void UpdateCurrentScreenResolutionText()
         {
-            PlayerPrefs.SetInt(RESOLUTION_INDEX_KEY, resolutionIndex);
-            PlayerPrefs.Save();
+            if (resolutionStateText == null)
+                return;
+
+            if (isFullscreen)
+            {
+                UpdateResolutionText();
+                return;
+            }
+
+            resolutionStateText.text = $"{Screen.width} x {Screen.height}";
         }
 
-        private int GetDefaultResolutionIndex()
+        private int GetClosestResolutionIndex(int width, int height)
         {
             if (resolutions == null || resolutions.Length == 0)
                 return 0;
 
+            int closestIndex = 0;
+            int closestGap = int.MaxValue;
+
             for (int i = 0; i < resolutions.Length; i++)
             {
-                if (resolutions[i].x == Screen.width && resolutions[i].y == Screen.height)
-                    return i;
+                int gap = Mathf.Abs(resolutions[i].x - width) + Mathf.Abs(resolutions[i].y - height);
+
+                if (gap < closestGap)
+                {
+                    closestGap = gap;
+                    closestIndex = i;
+                }
             }
 
-            return resolutions.Length - 1;
+            return closestIndex;
         }
     }
 }
