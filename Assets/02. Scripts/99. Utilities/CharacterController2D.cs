@@ -8,8 +8,6 @@ namespace Utilities
     {
         private const float GROUND_STICK_SPEED = -2.0f;
         private const int   MAX_CAST_HITS = 8;
-        // 이 값보다 깊게 겹쳤을 때만 밀어냅니다. 닿아 있는 정도의 부동소수 오차는 무시합니다.
-        private const float PENETRATION_TOLERANCE = 0.001f;
 
         [Header("Settings")]
         public float        speed               = 2.0f;
@@ -174,7 +172,11 @@ namespace Utilities
 
                 ColliderDistance2D distance = col.Distance(other);
                 if (distance.isValid == false || distance.isOverlapped == false) continue;
-                if (distance.distance > -PENETRATION_TOLERANCE) continue;
+
+                // 바닥에 정상적으로 서 있을 때도 콜라이더의 접촉 여유(Contact Offset) 때문에
+                // 약간 겹친 것으로 계산됩니다. 이걸 밀어내면 매 프레임 바닥에서 떠올라 착지 판정이 끊깁니다.
+                // 캐스트 박스는 skinWidth만큼 작으므로, 그보다 깊게 박혔을 때만 이동이 막힙니다.
+                if (-distance.distance <= skinWidth) continue;
 
                 // pointA는 내 콜라이더, pointB는 상대 콜라이더 위의 점입니다.
                 // 겹친 상태에서 (pointB - pointA)만큼 옮기면 서로 맞닿는 위치까지 빠져나옵니다.
